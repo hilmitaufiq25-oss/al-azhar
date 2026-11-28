@@ -1,0 +1,6 @@
+{
+  "name": "Ruang Belajar",
+  "description": "Platform pembelajaran digital minimalis untuk administrator, guru, orang tua, dan siswa. Belajar Seru, Tumbuh Bersama!",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
