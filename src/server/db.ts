@@ -1,11 +1,23 @@
 import Database from 'better-sqlite3';
+import { createClient } from '@libsql/client';
 import path from 'path';
 
-const dbPath = path.resolve(process.cwd(), 'ruang_belajar.db');
-export const db = new Database(dbPath);
+const isVercel = Boolean(process.env.VERCEL);
+const dbPath = isVercel
+  ? path.join('/tmp', 'ruang_belajar.db')
+  : path.resolve(process.cwd(), 'ruang_belajar.db');
 
+export const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
+
+export const tursoClient =
+  process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN
+    ? createClient({
+        url: process.env.TURSO_DATABASE_URL.trim(),
+        authToken: process.env.TURSO_AUTH_TOKEN.trim(),
+      })
+    : null;
 
 export function initDatabase() {
   db.exec(`
