@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { app, initDatabase } from '../server';
+import { app, initDatabase } from '../server.js';
 
 let initPromise: Promise<unknown> | null = null;
 
