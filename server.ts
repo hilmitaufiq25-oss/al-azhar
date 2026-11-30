@@ -8,7 +8,7 @@ import multer from 'multer';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { WebSocketServer, WebSocket } from 'ws';
-import { db, initDatabase } from './src/server/db.ts';
+import { db, initDatabase } from './src/server/db.js';
 import {
   getProfileById,
   hashPassword,
@@ -19,8 +19,8 @@ import {
   verifyPassword,
   verifyToken,
   type AuthenticatedRequest,
-} from './src/server/auth.ts';
-import { generateAiAssistantReply, isAiConfigured } from './src/server/ai.ts';
+} from './src/server/auth.js';
+import { generateAiAssistantReply, isAiConfigured } from './src/server/ai.js';
 import type {
   AccountStatus,
   CalendarEventCategory,
@@ -32,7 +32,7 @@ import type {
   ScheduleImageExt,
   UserProfile,
   UserRole,
-} from './src/types/index.ts';
+} from './src/types/index.js';
 
 if (process.env.VERCEL) {
   process.chdir('/tmp');
