@@ -4154,6 +4154,5 @@ async function startServer() {
 if (!process.env.VERCEL) {
   startServer();
 }
-
 export { app, initDatabase };
 export default app;
