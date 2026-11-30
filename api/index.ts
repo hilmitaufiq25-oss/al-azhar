@@ -1,12 +1,15 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { app, initDatabase } from '../server.ts';
+import { app, initDatabase } from '../server';
 
-let initialized = false;
+let initPromise: Promise<unknown> | null = null;
 
-export default function handler(req: IncomingMessage, res: ServerResponse) {
-  if (!initialized) {
-    initDatabase();
-    initialized = true;
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  if (!initPromise) {
+    initPromise = Promise.resolve(initDatabase()).catch((err) => {
+      initPromise = null;
+      throw err;
+    });
   }
+  await initPromise;
   return app(req as any, res as any);
 }
