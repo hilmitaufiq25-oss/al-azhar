@@ -4149,31 +4149,6 @@ async function startServer() {
     });
   });
 }
-  server.on('upgrade', (request, socket, head) => {
-    const url = new URL(request.url || '/', 'http://localhost');
-    if (url.pathname !== '/ws') {
-      return;
-    }
-
-    const tokenParam = url.searchParams.get('token')?.trim() || '';
-    const payload = tokenParam ? verifyToken(tokenParam) : null;
-    if (!payload) {
-      socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
-      socket.destroy();
-      return;
-    }
-
-    const user = getProfileById(payload.sub);
-    if (!user || user.status !== 'approved') {
-      socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
-      socket.destroy();
-      return;
-    }
-
-    wss.handleUpgrade(request, socket, head, (ws) => {
-      wss.emit('connection', ws, request, user.id);
-    });
-  });
 
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Ruang Belajar server running on http://0.0.0.0:${PORT}`);
