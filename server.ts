@@ -34,6 +34,10 @@ import type {
   UserRole,
 } from './src/types/index.ts';
 
+if (process.env.VERCEL) {
+  process.chdir('/tmp');
+}
+
 initDatabase();
 
 const app = express();
@@ -4191,4 +4195,9 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export { app, initDatabase };
+export default app;
