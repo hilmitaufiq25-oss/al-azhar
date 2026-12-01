@@ -4145,6 +4145,9 @@ async function startServer() {
       if (current) {
         current.delete(ws);
         if (current.size === 0) wsClients.delete(userId);
+      }
+    });
+  });
 
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Ruang Belajar server running on http://0.0.0.0:${PORT}`);
@@ -4154,5 +4157,6 @@ async function startServer() {
 if (!process.env.VERCEL) {
   startServer();
 }
+
 export { app, initDatabase };
 export default app;
