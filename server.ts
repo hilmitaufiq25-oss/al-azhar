@@ -1,4 +1,6 @@
-import 'dotenv/config';
+if (!process.env.VERCEL) {
+  await import('dotenv/config');
+}
 import crypto from 'crypto';
 import express from 'express';
 import fs from 'fs';
